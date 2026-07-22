@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/wods",
+      "auth": false,
+      "purpose": "Fetch the list of daily WODs (Workouts of the Day) for the ticker section.",
+      "request_body": "N/A",
+      "response": "{ wods: [ { id: int, title: string, description: string, date: string } ] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/coaches",
+      "auth": false,
+      "purpose": "Retrieve certified coach profiles for display in the coach profiles section.",
+      "request_body": "N/A",
+      "response": "{ coaches: [ { id: int, name: string, photo: string, certifications: string, bio: string } ] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events",
+      "auth": false,
+      "purpose": "List upcoming community events for the events calendar section.",
+      "request_body": "N/A",
+      "response": "{ events: [ { id: int, title: string, date: string, description: string, image: string } ] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/members/gallery",
+      "auth": false,
+      "purpose": "Fetch member photos for display in the member gallery carousel/grid.",
+      "request_body": "N/A",
+      "response": "{ photos: [ { id: int, image_url: string, member_name: string, caption: string } ] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/schedule",
+      "auth": false,
+      "purpose": "Fetch the CrossFit class timetable to power the schedule modal.",
+      "request_body": "N/A",
+      "response": "{ classes: [ { id: int, day: string, start_time: string, end_time: string, coach_id: int, type: string } ] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pricing",
+      "auth": false,
+      "purpose": "Fetch pricing information (drop-in and monthly membership plans) for the pricing modal.",
+      "request_body": "N/A",
+      "response": "{ plans: [ { id: int, name: string, description: string, price: string, frequency: string } ] }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/free-trial",
+      "auth": false,
+      "purpose": "Capture free trial requests (name, email, phone, preferred start date) and send acknowledgment.",
+      "request_body": "{ name: string, email: string, phone: string, preferred_start: string }",
+      "response": "{ status: string, message: string }"
+    }
+  ]
+}
